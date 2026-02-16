@@ -15,7 +15,7 @@ try{
     $verif_slug = $pdo->prepare('SELECT * FROM article WHERE slug = :slug');
     $verif_slug->execute(['slug'=> $slug]);
 
-    if($verif_slug->rowCount() == 0){
+    if($verif_slug->rowCount() != 0){
       die('Erreur : Aucun article trouvé' . $e->getMessage());
     } 
 
