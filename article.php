@@ -8,6 +8,7 @@ $slug = htmlspecialchars($_GET['s']);
 
 try{
     $pdo=  new PDO('mysql:host=localhost;dbname=security', 'root', '');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch(PDOEXception) {
     die('Erreur : ' . $e->getMessage());
 }
@@ -15,7 +16,7 @@ try{
     $verif_slug = $pdo->prepare('SELECT * FROM article WHERE slug = :slug');
     $verif_slug->execute(['slug'=> $slug]);
 
-    if($verif_slug->rowCount() != 0){
+    if($verif_slug->rowCount() == 0){
       die('Erreur : Aucun article trouvé' . $e->getMessage());
     } 
 

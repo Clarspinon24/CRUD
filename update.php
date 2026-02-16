@@ -7,7 +7,8 @@ $slug_url = $_GET['s'];
 
 try {
     $pdo = new PDO('mysql:host=localhost;dbname=security;charset=utf8', 'root', '');
-} catch(PDOException $e) {
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException ) {
     die('Erreur : ' . $e->getMessage());
 }
 
@@ -22,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'content'  => $content,
         'slug_id'  => $slug_url
     ]);
-    
+
     echo '<p>article a été mis à jour !</p>';
 }
 
@@ -56,6 +57,7 @@ if(!$article){
     <br>
 
     <button type="submit">Enregistrer les modifications</button>
+     <a href="index.php">retour</a>
 </form>
 
 </body>
