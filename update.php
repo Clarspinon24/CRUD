@@ -1,30 +1,38 @@
 <?php 
-
 if (!isset($_GET['s']) || empty($_GET['s'])){
     die ('Erreur : Slug non fourni');
 }
 
-$slug = htmlspecialchars($_GET['s']);
+$slug_url = $_GET['s']; 
 
-try{
-    $pdo=  new PDO('mysql:host=localhost;dbname=security', 'root', '');
-} catch(PDOEXception $e) {
+try {
+    $pdo = new PDO('mysql:host=localhost;dbname=security;charset=utf8', 'root', '');
+} catch(PDOException $e) {
     die('Erreur : ' . $e->getMessage());
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $title = $_POST['title'];
+    $content = $_POST['content'];
 
-   
-    $update = $pdo->prepare('SELECT * FROM article WHERE slug = :slug');
-    $update->execute();
+    $modif = $pdo->prepare('UPDATE article SET title = :title, content = :content WHERE slug = :slug_id');
+    
+    $modif->execute([
+        'title'    => $title,
+        'content'  => $content,
+        'slug_id'  => $slug_url
+    ]);
+    
+    echo '<p>article a été mis à jour !</p>';
+}
 
-    $article = $update->fetch();
+$query = $pdo->prepare('SELECT * FROM article WHERE slug = :slug');
+$query->execute(['slug' => $slug_url]);
+$article = $query->fetch();
 
-    if(!$article){
-      die('Erreur : Aucun article trouvé');
-    } 
-
-  
-
+if(!$article){
+    die('Erreur : Aucun article trouvé');
+} 
 ?>
 
 <!DOCTYPE html>
@@ -40,15 +48,11 @@ try{
 <form action="" method="post">
 
     <label for="title">Titre</label>
-    <input type="text" name="title" id="title" placolder="<? $article['title'] ?>">
-    <br>
-
-    <label for="slug">Slug</label>
-    <input type="text" name="slug" id="slug" value="<?$article['slug'] ?>">
+    <input type="text" name="title" id="title" value="<?= $article['title'] ?>">
     <br>
 
     <label for="content">Contenu</label>
-    <textarea name="content" id="content"><? $article['content'] ?></textarea>
+    <textarea name="content" id="content"><?= $article['content'] ?></textarea>
     <br>
 
     <button type="submit">Enregistrer les modifications</button>
