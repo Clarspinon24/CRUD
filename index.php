@@ -28,11 +28,15 @@ try{
 </head>
 <body>
     <h1>Tous les articles</h1>
+
     <?php foreach ($articles as $article): ?>
     
     <div>
     <h2><?= $article['title'] ?></h2>
     <p><?= $article['content'] ?></p>
+    <a href="update.php?s=<?= $article['slug']?>">Modifier</a>
+    <a href="delete.php">Supprimer</a>
+
     <div>
 <?php endforeach; ?>
 </body>
