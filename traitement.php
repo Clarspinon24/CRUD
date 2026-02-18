@@ -20,12 +20,14 @@ if(isset($_POST['slug']) && !empty($_POST['slug'])){
     $slug = htmlspecialchars($_POST['slug']);
 }else{
     echo '<p>Le slug est obligatroire</p>';
+
 }
 
 if(isset($_POST['content']) && !empty($_POST['content'])){
     $content = htmlspecialchars($_POST['content']);
 }else{
     echo '<p>Le contenu est obligatroire</p>';
+ 
 }
 
 
@@ -41,6 +43,7 @@ if(isset($title) && isset($slug)&& isset($content)){
 
     if($verif_slug->rowCount()>0){
         echo '<p>Le slug est déjà utilisé </p>';
+     
     } else{
         $insert = $pdo->prepare('INSERT INTO article (title,slug, content) VALUES (:title, :slug, :content)');
 
@@ -49,7 +52,9 @@ if(isset($title) && isset($slug)&& isset($content)){
             'slug' => $slug,
             'content' =>$content
         ]);
-        echo '<p> Article a été ajouté avec succès </p>';
+        echo '<p>Article ajouté avec succès ! Redirection en cours...</p>';
+        header('Refresh: 3; url=index.php'); 
+        exit();
     }
 
 }

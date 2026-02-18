@@ -1,14 +1,24 @@
 <?php 
+
+require_once "config.php";
+require_once 'header.php'; 
+
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+    header('Location: index.php?error=acces_refuse');
+    exit();
+}
+
 if (!isset($_GET['s']) || empty($_GET['s'])){
     die ('Erreur : Slug non fourni');
 }
+
 
 $slug_url = $_GET['s']; 
 
 try {
     $pdo = new PDO('mysql:host=localhost;dbname=security;charset=utf8', 'root', '');
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch(PDOException ) {
+       $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch(PDOException $e) {
     die('Erreur : ' . $e->getMessage());
 }
 
@@ -48,6 +58,8 @@ if(!$article){
 
 <form action="" method="post">
 
+  
+
     <label for="title">Titre</label>
     <input type="text" name="title" id="title" value="<?= $article['title'] ?>">
     <br>
@@ -56,7 +68,9 @@ if(!$article){
     <textarea name="content" id="content"><?= $article['content'] ?></textarea>
     <br>
 
-    <button type="submit">Enregistrer les modifications</button>
+    <button type="submit">Enregistrer les modifications</button>  
+    
+    <input type="hidden" name="token" value="<?= $_SESSION['csrf_token']?>" ; ?>
      <a href="index.php">retour</a>
 </form>
 

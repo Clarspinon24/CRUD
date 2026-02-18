@@ -14,6 +14,7 @@ if(!isset($_SESSION ['token_article_add']) || empty($_SESSION ['token_article_ad
     <title>Ajout d'un article</title>
 </head>
 <body>
+    <h1>Ajout d'un article</h1>
      <form action="traitement.php" method="post">
         <input type="hidden" name="token" value="<?=$_SESSION['token_article_add']; ?>">
         <label for="title">Titre</label>
