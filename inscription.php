@@ -41,23 +41,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     <h1>Inscription</h1>
-    <form action="" method="post"> 
-        <input type="hidden" name="token" value="<?= $_SESSION['csrf_token'] ?>">
-        
-        <label for="pseudo">Pseudo :</label>
-        <input type="text" name="pseudo" id="pseudo"  required>
-        <br>
+        <form action="" method="post"> 
+            <input type="hidden" name="token" value="<?= $_SESSION['csrf_token'] ?>">
 
-        <label for="email">Adresse mail :</label>
-        <input name="email" type="email" id="email" pattern=".+@gmail\.com" size="30" required >
-        <br>
+            <div class="form-group">
+                <label for="pseudo">Pseudo :</label>
+                <input type="text" name="pseudo" id="pseudo" required>
+            </div>
 
-        <label for="password">Mot de passe :</label>
-        <input type="password" name="password" id="password"required>
-        <br>
+            <div class="form-group">
+                <label for="email">Adresse mail :</label>
+                <input name="email" type="email" id="email" pattern=".+@gmail\.com" required>
+            </div>
 
-        <button type="submit">Valider</button>
-        <a href="connection.php">Connection</a>
-    </form>
+            <div class="form-group">
+                <label for="password">Mot de passe :</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Valider</button>
+                <a href="connection.php">Connexion</a>
+            </div>
+        </form>
 </body>
 </html>

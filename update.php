@@ -58,20 +58,22 @@ if(!$article){
 
 <form action="" method="post">
 
-  
+    <input type="hidden" name="token" value="<?= $_SESSION['csrf_token']?>" ; ?>
 
+    <div class="form-group">
     <label for="title">Titre</label>
     <input type="text" name="title" id="title" value="<?= $article['title'] ?>">
-    <br>
+    </div>
 
-    <label for="content">Contenu</label>
+    <div class="form-group">
+    <label for="content">Contenu :</label>
     <textarea name="content" id="content"><?= $article['content'] ?></textarea>
-    <br>
+    </div>
 
+    <div class="actions">
     <button type="submit">Enregistrer les modifications</button>  
-    
-    <input type="hidden" name="token" value="<?= $_SESSION['csrf_token']?>" ; ?>
-     <a href="index.php">retour</a>
+    <a href="index.php">retour</a>
+    </div>
 </form>
 
 </body>

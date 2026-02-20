@@ -1,0 +1,49 @@
+form {
+    border: 2px solid black;
+    padding: 20px;
+    width: 350px; 
+    border-radius: 10px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    margin-bottom: 15px; 
+}
+
+.form-group label {
+    flex: 1; 
+    font-weight: bold;
+}
+
+.form-group input{
+    flex: 2; 
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.form-group textarea{
+    flex: 2; 
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    height: 80px;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+button {
+    cursor: pointer;
+    padding: 8px 15px;
+    background-color: #000000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}

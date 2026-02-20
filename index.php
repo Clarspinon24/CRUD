@@ -23,17 +23,6 @@ $articles = $read->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 
-<header>
-    <a href="index.php">Accueil</a> | 
-
-    <?php if (isset($_SESSION['pseudo'])): ?>
-        <span>Bienvenue, <strong><?= htmlspecialchars($_SESSION['pseudo']) ?></strong> (<?= $_SESSION['role'] ?>)</span> | 
-        <a href="logout.php">Déconnexion</a>
-    <?php else: ?>
-        <a href="inscription.php">Inscris-toi</a> | 
-        <a href="connection.php">Connexion</a>
-    <?php endif; ?>
-</header>
 <body>
     <h1>Tous les articles</h1>
 
@@ -41,7 +30,7 @@ $articles = $read->fetchAll(PDO::FETCH_ASSOC);
         <p>Aucun article trouvé.</p>
     <?php else: ?>
         <?php foreach ($articles as $article): ?>
-            <div>
+            <div class="contenu">
                 <h2><?= htmlspecialchars($article['title']) ?></h2>
                 <p><?= htmlspecialchars($article['content']) ?></p>
                 
@@ -57,3 +46,24 @@ $articles = $read->fetchAll(PDO::FETCH_ASSOC);
     <a href="create.php">Ajouter un article</a>
 </body>
 </html>
+<style>
+h1{
+    justify-self: center;
+}
+.contenu{
+    width: 400px;
+    word-wrap: break-word;    
+    overflow-wrap: break-word; 
+    white-space: normal;  
+    margin-left:20px;
+}
+header a{
+    color: white;
+    text-decoration: none;
+}
+a{
+    text-decoration: none;
+
+}
+
+</style>

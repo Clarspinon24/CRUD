@@ -1,0 +1,11 @@
+h1{
+    justify-self: center;
+}
+.contenu{
+    width: 400px;
+    color: red;
+    display: block;
+    margin-top: 10px;
+    line-height: 1.6; 
+
+}

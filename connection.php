@@ -45,18 +45,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
      <form action="" method="post">
         
        <input type="hidden" name="token" value="<?= $_SESSION['csrf_token']?>" ; ?>
+
+        <div class="form-group">
         <label for="pseudo">Pseudo :</label>
         <input type="text" name="pseudo" id="pseudo">
+        </div>
         
-        <br>
+        <div class="form-group">
         <label for="mail">Adresse mail</label>
-         <input  name="email" type="email" id="email" pattern=".+@gmail\.com" size="30" required />
+        <input  name="email" type="email" id="email" pattern=".+@gmail\.com" size="30" required />
+        </div>
 
-         <br>
+        <div class="form-group">
         <label for="password">Mot de passe :</label>
         <input type="password" name="password" id="password">
+        </div>
 
-        <br>
+         <div class="actions">
         <button type="submit">Valider</button>
+        </div>
     </form>
 </body>
